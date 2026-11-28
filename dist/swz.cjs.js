@@ -1,4 +1,4 @@
-/*! SenangWebs Zero v0.9.3 | MIT License | https://github.com/a-hakim/senangwebs-zero */
+/*! SenangWebs Zero v0.9.4 | MIT License | https://github.com/a-hakim/senangwebs-zero */
 'use strict';
 
 const DEFAULTS = {
@@ -1384,5 +1384,6 @@ class SenangWebsZero {
     }
 }
 
+exports.SWZ = SenangWebsZero;
 exports.SenangWebsZero = SenangWebsZero;
 //# sourceMappingURL=swz.cjs.js.map

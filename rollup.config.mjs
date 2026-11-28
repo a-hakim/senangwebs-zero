@@ -46,6 +46,10 @@ export default [
       format: 'umd',
       name: 'swz',
       banner,
+      // Standard SenangWebs global: `SWZ` is the constructor, like `SWF` or `SWM`.
+      // The original `swz` namespace global is kept for backward compatibility.
+      footer:
+        "(function (g) { if (g && g.swz && !g.SWZ) { g.SWZ = g.swz.SenangWebsZero; } })(typeof globalThis !== 'undefined' ? globalThis : typeof self !== 'undefined' ? self : this);",
       sourcemap: true,
     },
     plugins: [

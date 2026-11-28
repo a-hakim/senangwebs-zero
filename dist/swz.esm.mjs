@@ -1,4 +1,4 @@
-/*! SenangWebs Zero v0.9.3 | MIT License | https://github.com/a-hakim/senangwebs-zero */
+/*! SenangWebs Zero v0.9.4 | MIT License | https://github.com/a-hakim/senangwebs-zero */
 const DEFAULTS = {
     steps: [],
     autoScroll: true,
@@ -1382,5 +1382,5 @@ class SenangWebsZero {
     }
 }
 
-export { SenangWebsZero };
+export { SenangWebsZero as SWZ, SenangWebsZero };
 //# sourceMappingURL=swz.esm.mjs.map

@@ -21,16 +21,20 @@ tour.start();       // ungrouped steps
 tour.start('nav');  // steps with data-swz-group="nav"
 ```
 
+`SWZ` is exported as an alias of `SenangWebsZero`, so `import { SWZ } from 'senangwebs-zero'` also works.
+
 ### CDN / Global
 
 ```html
 <link rel="stylesheet" href="https://unpkg.com/senangwebs-zero/dist/swz.css">
 <script src="https://unpkg.com/senangwebs-zero/dist/swz.umd.js"></script>
 <script>
-  const tour = new swz.SenangWebsZero({ /* options */ });
+  const tour = new SWZ({ /* options */ });
   tour.start();
 </script>
 ```
+
+The UMD build defines the global `SWZ` (the constructor), matching the other SenangWebs libraries. The original `swz` namespace global is still defined, so `new swz.SenangWebsZero()` keeps working.
 
 ## Declaring Steps
 
@@ -245,7 +249,7 @@ Outputs:
 |---|---|
 | `dist/swz.esm.mjs` | ES Module |
 | `dist/swz.cjs.js` | CommonJS |
-| `dist/swz.umd.js` | UMD (CDN global `swz`) |
+| `dist/swz.umd.js` | UMD (CDN global `SWZ`; legacy namespace `swz`) |
 | `dist/swz.css` | Compiled CSS |
 | `dist/types/` | `.d.ts` declarations |
 

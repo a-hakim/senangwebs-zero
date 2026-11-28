@@ -1,7 +1,7 @@
 ---
 name: senangwebs-zero
 description: Framework-agnostic vanilla TypeScript user onboarding tour library with backdrop highlights, step dialogs, and collision-aware positioning.
-version: 0.9.3
+version: 0.9.4
 package: senangwebs-zero
 ---
 
@@ -10,18 +10,18 @@ package: senangwebs-zero
 ## Quick Reference
 
 - **Purpose**: Product tours / onboarding walkthroughs with backdrop cutouts and step dialogs
-- **Entry**: ESM, CJS, UMD outputs + TypeScript declarations
+- **Entry**: `src/index.ts` → `dist/swz.esm.mjs` (module), `dist/swz.cjs.js` (main), `dist/swz.umd.js` (browser/CDN), `dist/swz.css`; SCSS source `src/scss/swz.scss` is also published
+- **Global**: `SWZ` (the constructor); the legacy namespace global `swz` (`swz.SenangWebsZero`) is still defined
+- **Types**: `dist/types/index.d.ts` (`SWZOptions`, `SWZStep`, `SWZPlacement`)
 - **Dependencies**: none at runtime (zero-dependency hand-rolled positioning engine)
-- **Scripts**: `npm run build` (js + css), `npm run build:js` (rollup), `npm run build:css` (sass), `npm run dev` (rollup watch), `npm run lint` (tsc --noEmit), `npm test` (vitest), `npm run prepublishOnly`
-- **Types**: `SWZOptions`, `SWZStep`, and `SWZPlacement`
+- **Scripts**: `npm run build` (js + css), `npm run build:js` (rollup), `npm run build:css` (sass), `npm run dev` (rollup watch), `npm run lint` (tsc --noEmit), `npm test` (vitest), `npm run test:watch`, `npm run prepublishOnly`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-zero`. Read `README.md`, `package.json`, and touched source files. Match existing TypeScript patterns. This is a framework-agnostic TypeScript library — output includes ESM, CJS, UMD, CSS, and `.d.ts` declarations.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing TypeScript patterns and the `swz-` CSS prefix. This is a framework-agnostic TypeScript library — output includes ESM, CJS, UMD, CSS, and `.d.ts` declarations.
 
-## Step Declaration
+## HTML Data Attributes
 
-### DOM Data Attributes
 ```html
 <div data-swz-tour="Step content here"
      data-swz-title="Step Title"
@@ -44,20 +44,12 @@ Start in `C:\wamp64\www\sw-libraries\senangwebs-zero`. Read `README.md`, `packag
 | `data-swz-margin` | Cutout margin (px) |
 | `data-swz-placement` | Per-step dialog placement: `auto`, `top`, `right`, `bottom`, or `left` |
 
-### JavaScript Step Objects
-```js
-const steps = [{
-  target: '#target-element',
-  title: 'Step Title',
-  content: 'Step description',
-  placement: 'auto' | 'top' | 'right' | 'bottom' | 'left',
-  group: 'groupA'
-}]
-```
-
 ## JavaScript API
 
 ```js
+import { SenangWebsZero } from 'senangwebs-zero'   // `SWZ` is exported as an alias
+// Browser (UMD): new SWZ({...}); legacy: new swz.SenangWebsZero({...})
+
 const tour = new SenangWebsZero({
   steps: [...],
   // 30+ options including:
@@ -84,6 +76,17 @@ tour.refresh()              // re-scan DOM for data attributes
 tour.refreshDialog()        // reposition dialog
 tour.updatePositions()      // recalculate backdrop cutout
 tour.destroy()              // drop state/hooks/timers for GC
+```
+
+### Step Objects
+```js
+const steps = [{
+  target: '#target-element',
+  title: 'Step Title',
+  content: 'Step description',
+  placement: 'auto' | 'top' | 'right' | 'bottom' | 'left',
+  group: 'groupA'
+}]
 ```
 
 ### Lifecycle Hooks (all support async/Promise; reject = cancel action)
@@ -114,6 +117,7 @@ onFinish()                    // Finish button, or finishTour(); reject = cancel
 ## Implementation Guidance
 
 - Preserve backward compatibility for all method signatures, option names, and hook names
+- Keep both browser globals: `SWZ` (set by the UMD footer in `rollup.config.mjs`) and the legacy `swz` namespace
 - Lifecycle hook rejection must cleanly cancel the action
 - Step-change transitions are guarded: concurrent navigation calls are dropped while one is in flight
 - String step targets resolve lazily on every render — never mutate `step.target`
@@ -125,8 +129,10 @@ onFinish()                    // Finish button, or finishTour(); reject = cancel
 ## Validation
 
 ```bash
-npm run lint       # TypeScript type check
-npm test           # vitest (jsdom)
-npm run build      # full build (JS + CSS)
-npm run prepublishOnly
+npm run lint             # TypeScript type check
+npm run build            # full build (JS + CSS)
+npm run prepublishOnly   # same as build
+npm test                 # vitest (jsdom)
 ```
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.

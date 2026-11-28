@@ -513,3 +513,10 @@ describe('guarded lifecycle helpers', () => {
     expect(tour.tourSteps.length).toBe(0);
   });
 });
+
+describe('package exports', () => {
+  it('exports SWZ as an alias of SenangWebsZero', async () => {
+    const mod = await import('../src/index');
+    expect(mod.SWZ).toBe(mod.SenangWebsZero);
+  });
+});
